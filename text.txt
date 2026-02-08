@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>For Anjali 💍❤️</title>
+
+  <style>
+    body{
+      margin:0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #ff2d55, #ffb3c1);
+      height: 100vh;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      text-align:center;
+      overflow:hidden;
+      padding: 16px;
+    }
+
+    .card{
+      width:100%;
+      max-width: 450px;
+      background: rgba(255,255,255,0.18);
+      border: 1px solid rgba(255,255,255,0.25);
+      padding: 22px;
+      border-radius: 22px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+      backdrop-filter: blur(7px);
+      z-index: 2;
+      position: relative;
+    }
+
+    .photo{
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 4px solid rgba(255,255,255,0.7);
+      margin-bottom: 12px;
+    }
+
+    h1{
+      color: white;
+      margin: 6px 0 0;
+      font-size: 30px;
+    }
+
+    .name{
+      color: white;
+      font-size: 22px;
+      font-weight: bold;
+      margin-top: 6px;
+    }
+
+    .line{
+      color: white;
+      font-size: 17px;
+      margin: 12px 0;
+      line-height: 1.55;
+    }
+
+    .btns{
+      margin-top: 16px;
+      display:flex;
+      gap: 12px;
+      justify-content:center;
+      flex-wrap: wrap;
+      position: relative;
+    }
+
+    button{
+      border: none;
+      padding: 12px 18px;
+      border-radius: 14px;
+      font-size: 16px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: 0.2s;
+      min-width: 120px;
+    }
+
+    button:active{ transform: scale(0.97); }
+
+    .yes{
+      background: white;
+      color: #ff2d55;
+    }
+
+    .no{
+      background: rgba(0,0,0,0.30);
+      color: white;
+      border: 1px solid rgba(255,255,255,0.35);
+    }
+
+    .hidden{ display:none; }
+
+    /* Letter */
+    .letter{
+      margin-top: 18px;
+      text-align: left;
+      background: rgba(255,255,255,0.16);
+      border: 1px dashed rgba(255,255,255,0.6);
+      padding: 16px;
+      border-radius: 16px;
+      line-height: 1.75;
+      font-size: 16px;
+      color: white;
+      animation: pop 0.35s ease;
+    }
+
+    @keyframes pop{
+      from{transform: scale(0.95); opacity:0;}
+      to{transform: scale(1); opacity:1;}
+    }
+
+    /* Floating hearts */
+    .heart{
+      position: absolute;
+      color: rgba(255,255,255,0.95);
+      font-size: 22px;
+      animation: floatUp 6s linear infinite;
+      opacity: 0.75;
+      z-index: 1;
+      user-select: none;
+    }
+
+    @keyframes floatUp{
+      0%{ transform: translateY(110vh) scale(1); }
+      100%{ transform: translateY(-15vh) scale(1.6); }
+    }
+
+    .tip{
+      color: rgba(255,255,255,0.85);
+      font-size: 13px;
+      margin-top: 14px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="card" id="card">
+
+    <!-- Photo -->
+    <img class="photo" src="anjali_photo.jpg" alt="Anjali" />
+
+    <h1>Happy Propose Day 💍</h1>
+    <div class="name">Anjali ❤️</div>
+
+    <p class="line" id="msg">Aaj main tumse ek baat kehna chahta hoon…</p>
+
+    <div class="btns" id="btns">
+      <button class="yes" onclick="nextLine()">Next 💌</button>
+    </div>
+
+    <div class="tip">Tip: Screen pe 1 baar tap karo for music 🎶</div>
+  </div>
+
+  <!-- Music -->
+  <audio id="bgMusic" loop>
+    <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+  </audio>
+
+  <script>
+    const lines = [
+      "Aaj main tumse ek baat kehna chahta hoon…",
+      "Anjali, tum meri life ka sabse beautiful part ho 🌸",
+      "Jab tum smile karti ho… meri duniya calm ho jaati hai 😌❤️",
+      "Main har din tumhe choose karna chahta hoon…",
+      "Aur aaj main tumse ek simple sa question poochna chahta hoon 😳💍"
+    ];
+
+    let i = 0;
+
+    function nextLine(){
+      i++;
+      if(i < lines.length){
+        document.getElementById("msg").innerText = lines[i];
+      } else {
+        showProposal();
+      }
+    }
+
+    function showProposal(){
+      document.getElementById("msg").innerHTML =
+        "<b>Will you be mine forever? 💍❤️</b>";
+
+      document.getElementById("btns").innerHTML = `
+        <button class="yes" onclick="yesClick()">YES 💕</button>
+        <button class="no" id="noBtn" onclick="noClick()">NO 🙃</button>
+      `;
+    }
+
+    function yesClick(){
+      document.getElementById("card").innerHTML = `
+        <h1>YAYYYYY ❤️🥰</h1>
+        <div class="name">Anjali 💍</div>
+        <p class="line">You just made my day 😭💖</p>
+
+        <div class="btns">
+          <button class="yes" onclick="openLetter()">Open Letter 💌</button>
+        </div>
+
+        <p class="tip">From Lakshay ❤️</p>
+      `;
+    }
+
+    function openLetter(){
+      document.getElementById("card").innerHTML = `
+        <h1>For Anjali 💖</h1>
+
+        <div class="letter">
+          <b>Dear Anjali,</b><br><br>
+
+          Tum mere liye sirf ek person nahi ho…<br>
+          tum meri comfort, meri smile aur meri peace ho. ❤️<br><br>
+
+          Jab tum paas hoti ho toh duniya ka noise kam ho jata hai…<br>
+          aur sab kuch simple aur beautiful lagta hai. ✨<br><br>
+
+          Main promise karta hoon:<br>
+          tumhe respect dunga, samjhunga,<br>
+          aur har situation me tumhare saath rahunga. 🤝<br><br>
+
+          <b>Anjali… I love you.</b><br>
+          Aur main tumhe apne future me chahta hoon. 💍❤️<br><br>
+
+          <b>— Lakshay</b>
+        </div>
+
+        <div class="btns">
+          <button class="yes" onclick="location.reload()">Replay 🔁</button>
+        </div>
+      `;
+    }
+
+    // NO button moves away (fun)
+    function noClick(){
+      const noBtn = document.getElementById("noBtn");
+      noBtn.style.position = "absolute";
+      noBtn.style.left = Math.random() * 70 + "%";
+      noBtn.style.top = Math.random() * 60 + "%";
+    }
+
+    // Floating hearts animation
+    function createHeart(){
+      const heart = document.createElement("div");
+      heart.classList.add("heart");
+      heart.innerText = "💗";
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.fontSize = (16 + Math.random() * 26) + "px";
+      heart.style.animationDuration = (3 + Math.random() * 5) + "s";
+      document.body.appendChild(heart);
+      setTimeout(()=>heart.remove(), 8000);
+    }
+    setInterval(createHeart, 220);
+
+    // Music on first tap (mobile friendly)
+    const music = document.getElementById("bgMusic");
+    document.body.addEventListener("click", () => {
+      music.play().catch(()=>{});
+    }, { once:true });
+  </script>
+
+</body>
+</html>
